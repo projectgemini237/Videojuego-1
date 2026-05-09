@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="theme-color" content="#0a0f1a" />
+  <title>Colony Simulator</title>
+  <style>
+    *, *::before, *::after {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html, body {
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      background: #0a0f1a;
+      touch-action: none;
+    }
+
+    #gameCanvas {
+      display: block;
+      /* El canvas CSS ocupa toda la ventana; el tamaño interno lo maneja JS */
+      width: 100vw;
+      height: 100vh;
+      cursor: grab;
+    }
+
+    #gameCanvas:active {
+      cursor: grabbing;
+    }
+
+    /* HUD superpuesto */
+    #hud {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      pointer-events: none;
+      z-index: 10;
+      font-family: 'Courier New', monospace;
+      color: rgba(180, 220, 180, 0.85);
+      font-size: 11px;
+      padding: 8px 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      text-shadow: 0 1px 4px rgba(0,0,0,0.9);
+    }
+
+    #hud-left span { display: block; line-height: 1.6; }
+    #hud-right { text-align: right; }
+    #hud-right span { display: block; line-height: 1.6; }
+
+    #seed-label {
+      position: fixed;
+      bottom: 12px;
+      left: 50%;
+      transform: translateX(-50%);
+      font-family: 'Courier New', monospace;
+      font-size: 10px;
+      color: rgba(150, 180, 150, 0.5);
+      letter-spacing: 0.12em;
+      pointer-events: none;
+      z-index: 10;
+    }
+  </style>
+</head>
+<body>
+
+  <canvas id="gameCanvas"></canvas>
+
+  <div id="hud">
+    <div id="hud-left">
+      <span id="hud-fps">FPS: --</span>
+      <span id="hud-cam">CAM: 0, 0</span>
+      <span id="hud-tile">TILE: --, --</span>
+    </div>
+    <div id="hud-right">
+      <span id="hud-biome">BIOME: --</span>
+      <span id="hud-zoom">ZOOM: 1.0x</span>
+    </div>
+  </div>
+
+  <div id="seed-label" id="seed-display">SEED: --</div>
+
+  <script src="script.js"></script>
+</body>
+</html>
